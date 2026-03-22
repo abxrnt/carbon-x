@@ -1,6 +1,6 @@
 :root {
-  --font-heading: "Fraunces", serif;
-  --font-body: "Manrope", sans-serif;
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Instrument Sans", sans-serif;
   --forest-950: #0b140f;
   --forest-900: #112017;
   --forest-850: #173023;
@@ -35,6 +35,10 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   color: var(--ink-900);
   background:
     radial-gradient(circle at top, rgba(143, 203, 157, 0.35), transparent 28%),
@@ -104,8 +108,8 @@ select {
   align-items: center;
   gap: 14px;
   font-weight: 800;
-  font-size: 1.4rem;
-  letter-spacing: -0.03em;
+  font-size: 1.28rem;
+  letter-spacing: -0.025em;
 }
 
 .brand-lockup span:last-child {
@@ -161,11 +165,33 @@ select {
     transform 180ms ease;
 }
 
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--forest-700), var(--forest-400));
+  transform: scaleX(0.25);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
 .desktop-nav a:hover,
 .mobile-nav a:hover {
   color: var(--forest-900);
-  background: rgba(202, 233, 206, 0.44);
+  background: rgba(202, 233, 206, 0.38);
   transform: translateY(-1px);
+}
+
+.desktop-nav a:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
 }
 
 .header-actions {
@@ -179,17 +205,18 @@ select {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 54px;
-  padding: 0 22px;
+  min-height: 50px;
+  padding: 0 20px;
   border-radius: 999px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   transition:
     transform 220ms ease,
     box-shadow 220ms ease,
     background-color 220ms ease,
     color 220ms ease,
-    border-color 220ms ease;
+    border-color 220ms ease,
+    filter 220ms ease;
 }
 
 .button svg {
@@ -198,7 +225,8 @@ select {
 }
 
 .button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+  filter: saturate(1.04);
 }
 
 .button-primary {
@@ -208,7 +236,7 @@ select {
 }
 
 .button-primary:hover {
-  box-shadow: 0 26px 44px rgba(36, 84, 58, 0.28);
+  box-shadow: 0 22px 38px rgba(36, 84, 58, 0.24);
 }
 
 .button-secondary {
@@ -303,14 +331,14 @@ select {
 .section-heading h2 {
   margin: 22px 0 0;
   font-family: var(--font-heading);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.94;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
 }
 
 .hero-copy h1 {
   max-width: 11ch;
-  font-size: clamp(3.7rem, 8vw, 6.6rem);
+  font-size: clamp(3.1rem, 7vw, 5.6rem);
   color: var(--forest-950);
 }
 
@@ -334,7 +362,7 @@ select {
 .hero-text {
   max-width: 60ch;
   margin-top: 24px;
-  font-size: 1.08rem;
+  font-size: 1rem;
 }
 
 .hero-actions {
@@ -396,7 +424,7 @@ select {
 .trust-pill span:last-child {
   margin-top: 4px;
   color: rgba(19, 33, 25, 0.66);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .hero-visual {
@@ -678,8 +706,8 @@ select {
 .metric-card strong {
   display: block;
   margin-top: 16px;
-  font-size: clamp(2rem, 3vw, 3rem);
-  letter-spacing: -0.05em;
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  letter-spacing: -0.04em;
 }
 
 .metric-card p {
@@ -731,7 +759,7 @@ select {
 
 .section-heading h2 {
   max-width: 14ch;
-  font-size: clamp(2.6rem, 5vw, 5rem);
+  font-size: clamp(2.2rem, 4vw, 4.1rem);
 }
 
 .section-heading.align-left h2 {
@@ -741,7 +769,7 @@ select {
 .section-heading p {
   max-width: 60ch;
   margin-top: 18px;
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 .feature-grid {
@@ -780,8 +808,9 @@ select {
 .timeline-card:hover,
 .stack-card:hover,
 .role-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: rgba(62, 133, 88, 0.18);
+  box-shadow: 0 22px 44px rgba(16, 30, 22, 0.12);
 }
 
 .feature-accent-1::before {
@@ -818,9 +847,9 @@ select {
 .role-card h3,
 .roadmap-row h3 {
   margin: 20px 0 12px;
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .timeline-grid {
@@ -900,7 +929,7 @@ select {
 .dashboard-score strong {
   display: block;
   margin: 8px 0 6px;
-  font-size: 4rem;
+  font-size: 3.35rem;
   line-height: 0.95;
   color: var(--forest-900);
   letter-spacing: -0.06em;
@@ -915,7 +944,7 @@ select {
 }
 
 .dashboard-progress strong {
-  font-size: 2.2rem;
+  font-size: 1.9rem;
   color: var(--forest-900);
   letter-spacing: -0.05em;
 }
@@ -952,7 +981,7 @@ select {
 .mini-panel strong {
   display: block;
   margin: 8px 0 6px;
-  font-size: 1.9rem;
+  font-size: 1.6rem;
   color: var(--forest-900);
 }
 
@@ -1111,7 +1140,7 @@ select {
 }
 
 .faq-question {
-  font-size: 1.08rem;
+  font-size: 1rem;
   font-weight: 800;
 }
 
@@ -1175,9 +1204,9 @@ select {
   margin: 0;
   max-width: 12ch;
   font-family: var(--font-heading);
-  font-size: clamp(2.2rem, 4vw, 4.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.05em;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
   color: var(--white);
 }
 
@@ -1289,7 +1318,7 @@ select {
   }
 
   .hero-copy h1 {
-    font-size: clamp(3rem, 11vw, 4.8rem);
+    font-size: clamp(2.7rem, 10vw, 4.2rem);
   }
 
   .hero-trust-row,
